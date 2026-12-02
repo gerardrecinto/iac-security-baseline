@@ -1,0 +1,18 @@
+# Podman Quadlet unit: runs the control check as a rootless, read-only,
+# network-less one-shot service. Copy to ~/.config/containers/systemd/ and run
+#   podman build -t localhost/iac-controls .
+#   systemctl --user daemon-reload && systemctl --user start iac-controls
+
+[Unit]
+Description=Check the control map against the module and tests
+
+[Container]
+Image=localhost/iac-controls:latest
+Exec=check
+ReadOnly=true
+DropCapability=ALL
+NoNewPrivileges=true
+Network=none
+
+[Service]
+Type=oneshot

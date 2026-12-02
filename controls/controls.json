@@ -1,0 +1,99 @@
+{
+  "framework_versions": {
+    "nist": "NIST SP 800-53 Rev. 5",
+    "soc2": "AICPA Trust Services Criteria (2017, rev. 2022)",
+    "iso27001": "ISO/IEC 27001:2022 Annex A"
+  },
+  "controls": [
+    {
+      "id": "encrypt-at-rest",
+      "title": "Data at rest is encrypted with a customer managed key",
+      "nist": ["SC-28"],
+      "soc2": ["CC6.1"],
+      "iso27001": ["A.8.24"],
+      "resources": [
+        "aws_s3_bucket_server_side_encryption_configuration.logs",
+        "aws_cloudwatch_log_group.app",
+        "aws_secretsmanager_secret.app"
+      ],
+      "tests": [
+        "bucket_encrypted_with_kms",
+        "log_group_encrypted_and_kept_a_year",
+        "secret_encrypted_with_recovery_window"
+      ]
+    },
+    {
+      "id": "key-rotation",
+      "title": "The encryption key rotates and has a deletion window",
+      "nist": ["SC-12"],
+      "soc2": ["CC6.1"],
+      "iso27001": ["A.8.24"],
+      "resources": ["aws_kms_key.main"],
+      "tests": ["key_rotation_on"]
+    },
+    {
+      "id": "no-public-data",
+      "title": "The log bucket cannot be made public",
+      "nist": ["AC-3"],
+      "soc2": ["CC6.1"],
+      "iso27001": ["A.8.3"],
+      "resources": ["aws_s3_bucket_public_access_block.logs"],
+      "tests": ["bucket_blocks_public_access"]
+    },
+    {
+      "id": "tls-only",
+      "title": "The log bucket refuses requests that do not use TLS",
+      "nist": ["SC-8"],
+      "soc2": ["CC6.7"],
+      "iso27001": ["A.8.24"],
+      "resources": ["aws_s3_bucket_policy.logs"],
+      "tests": ["bucket_denies_plain_http"]
+    },
+    {
+      "id": "least-privilege",
+      "title": "The workload role names its actions and resources and trusts one account",
+      "nist": ["AC-6"],
+      "soc2": ["CC6.3"],
+      "iso27001": ["A.5.15"],
+      "resources": ["aws_iam_policy.app", "aws_iam_role.app"],
+      "tests": ["role_policy_has_no_wildcards", "role_trust_is_pinned_to_account"]
+    },
+    {
+      "id": "audit-trail",
+      "title": "Account activity is logged in every region and tamper evident",
+      "nist": ["AU-2", "AU-9", "AU-12"],
+      "soc2": ["CC7.2"],
+      "iso27001": ["A.8.15"],
+      "resources": ["aws_cloudtrail.main"],
+      "tests": ["trail_covers_all_regions_and_validates"]
+    },
+    {
+      "id": "log-retention",
+      "title": "Application logs are kept at least a year",
+      "nist": ["AU-11"],
+      "soc2": ["CC7.2"],
+      "iso27001": ["A.8.15"],
+      "resources": ["aws_cloudwatch_log_group.app"],
+      "tests": ["log_group_encrypted_and_kept_a_year", "rejects_short_retention"]
+    },
+    {
+      "id": "network-boundary",
+      "title": "The workload has no inbound rules and reaches only named CIDRs on 443",
+      "nist": ["SC-7"],
+      "soc2": ["CC6.6"],
+      "iso27001": ["A.8.20"],
+      "resources": ["aws_security_group.app", "aws_vpc_security_group_egress_rule.https"],
+      "tests": ["no_ingress_and_egress_443_only", "rejects_open_egress"]
+    },
+    {
+      "id": "no-secret-in-code",
+      "title": "No secret value is written in code or state",
+      "nist": ["IA-5(7)"],
+      "soc2": ["CC6.1"],
+      "iso27001": ["A.5.17"],
+      "resources": ["aws_secretsmanager_secret.app"],
+      "tests": [],
+      "static": ["no_secret_value_in_code"]
+    }
+  ]
+}

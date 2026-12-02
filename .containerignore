@@ -1,0 +1,4 @@
+.git
+**/.terraform
+.venv
+__pycache__

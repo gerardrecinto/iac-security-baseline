@@ -1,0 +1,17 @@
+{
+  "tofu": "1.10.10",
+  "runs": {
+    "bucket_blocks_public_access": "pass",
+    "bucket_denies_plain_http": "pass",
+    "bucket_encrypted_with_kms": "pass",
+    "key_rotation_on": "pass",
+    "log_group_encrypted_and_kept_a_year": "pass",
+    "no_ingress_and_egress_443_only": "pass",
+    "rejects_open_egress": "pass",
+    "rejects_short_retention": "pass",
+    "role_policy_has_no_wildcards": "pass",
+    "role_trust_is_pinned_to_account": "pass",
+    "secret_encrypted_with_recovery_window": "pass",
+    "trail_covers_all_regions_and_validates": "pass"
+  }
+}
